@@ -51,6 +51,7 @@ The project was used to compare optimization techniques on different image sizes
 ## Requirements
 * NVIDIA GPU with CUDA support
 * CUDA Toolkit
+* Visual Studio
 
 ## Usage
 * Open the project in Visual Studio with the CUDA Toolkit installed
