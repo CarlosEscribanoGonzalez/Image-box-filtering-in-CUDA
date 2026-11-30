@@ -3,7 +3,7 @@
 * **Context:** Master's Degree Project
 
 ## Overview
-GPU image box-filtering project written in CUDA. It applies convolution filters to images and chains several kernels to build a complete **Canny Edge Detector**, which is the main goal of the project. It's also used to measure how techniques such as constant memory, shared memory and block size affect performance.
+GPU image box-filtering project written in CUDA. It applies convolution filters to images and chains several kernels to build a complete **Canny Edge Detector**, which is the main goal of the project. It's also used to explore how techniques such as constant memory, shared memory and block size affect performance.
 
 ## Features
 ### Canny Edge Detector
@@ -24,14 +24,14 @@ GPU image box-filtering project written in CUDA. It applies convolution filters 
 ### Single filters
 * Generic convolution kernel with border handling by clamping (edge values are repeated)
 * Per-channel processing: the image is split into its RGB channels, filtered and recombined
-* Included filters: Gaussian blur, Laplacian, sharpening, horizontal and vertical Sobel, edge detection and 5x5 sharpness
+* Included filters: Gaussian blur, Laplacian, sharpening, horizontal and vertical Sobel, edge detection and sharpness
 <p align = "center">
  <img width="300" height="240" alt="laplacian" src="https://github.com/user-attachments/assets/d6cf18a0-d4eb-4207-80de-1ef1a792bc83" />
  <img width="300" height="240" alt="edge detection" src="https://github.com/user-attachments/assets/15dffd26-51f1-495c-a667-91095737019f" />
 </p>
 
 ### Configurable behavior
-* Switch between Canny Edge Detector and single filters by changing `#define`s in the source code
+* Switch between Canny Edge Detector and single filters by changing `#defines` in the source code
 * Constant memory can be enabled or disabled
 * Shared memory can be enabled or disabled independently for convolutions and for hysteresis/outline
 
@@ -39,7 +39,7 @@ GPU image box-filtering project written in CUDA. It applies convolution filters 
 The project was used to compare optimization techniques on different image sizes and filters:
 
 * **Constant memory:** slower than regular global memory on the test GPU, since modern caches already handle filter accesses well
-* **Shared memory in convolutions:** big gains with large filters and images (up to ~23% faster with a 9x9 blur), but not worth it for small 3x3 filters, where loading the halo costs more than it saves
+* **Shared memory in convolutions:** big gains with large filters and images (up to ~23% faster with a 9x9 blur), but not worth it for small 3x3 filters, where the overhead of loading the halo outweighs its benefits
 * **Shared memory in hysteresis and outline:** slower, for the same reason
 * **Block size:** 16x16 gave the best results compared to 8x8 and 32x32
 * **Scalability:** sublinear time growth, with larger images making better use of the GPU
@@ -56,4 +56,4 @@ The project was used to compare optimization techniques on different image sizes
 * Open the project in Visual Studio with the CUDA Toolkit installed
 * Run it with the input image as a command line argument
 * To use a single filter instead of Canny, switch the corresponding `#define` in the source and pass the filter as an additional argument. Make sure that the variable FILTERSIZE matches the chosen filter.
-* The filtered image is saved as output
+* The filtered image is saved as `output`
