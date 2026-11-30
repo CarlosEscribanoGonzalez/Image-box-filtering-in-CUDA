@@ -3,7 +3,7 @@
 * **Context:** Master's Degree Project
 
 ## Overview
-GPU image box-filtering project written in CUDA. It applies convolution filters to images and chains several kernels to build a complete **Canny Edge Detector**, which is the main goal of the project. It's also used to explore how techniques such as constant memory, shared memory and block size affect performance.
+GPU image box-filtering project written in CUDA. It applies convolution filters to images and chains several kernels to build a complete **[Canny Edge Detector](https://en.wikipedia.org/wiki/Canny_edge_detector)**, which is the main goal of the project. It's also used to explore how techniques such as constant memory, shared memory and block size affect performance.
 
 ## Features
 ### Canny Edge Detector
@@ -53,7 +53,7 @@ The project was used to compare optimization techniques on different image sizes
 * CUDA Toolkit
 
 ## Usage
-* Open the project in Visual Studio with the CUDA Toolkit installed
+* Open the project in Visual Studio with the [CUDA Toolkit](https://developer.nvidia.com/cuda/toolkit) installed
 * Run it with the input image as a command line argument
 * To use a single filter instead of Canny, switch the corresponding `#define` in the source and pass the filter as an additional argument. Make sure that the variable FILTERSIZE matches the chosen filter.
 * The filtered image is saved as `output`
