@@ -50,10 +50,10 @@ The project was used to compare optimization techniques on different image sizes
 
 ## Requirements
 * NVIDIA GPU with CUDA support
-* CUDA Toolkit
+* [CUDA Toolkit](https://developer.nvidia.com/cuda/toolkit)
 
 ## Usage
-* Open the project in Visual Studio with the [CUDA Toolkit](https://developer.nvidia.com/cuda/toolkit) installed
+* Open the project in Visual Studio with the CUDA Toolkit installed
 * Run it with the input image as a command line argument
 * To use a single filter instead of Canny, switch the corresponding `#define` in the source and pass the filter as an additional argument. Make sure that the variable FILTERSIZE matches the chosen filter.
 * The filtered image is saved as `output`
