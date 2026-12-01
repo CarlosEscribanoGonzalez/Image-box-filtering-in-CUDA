@@ -1,6 +1,6 @@
 ## Project Information
 * **Creation date**: April 27, 2026
-* **Context:** Master's Degree Project
+* **Context**: Master's Degree Project
 
 ## Overview
 GPU image box-filtering project written in CUDA. It applies convolution filters to images and chains several kernels to build a complete **Canny Edge Detector**, which is the main goal of the project. It's also used to explore how techniques such as constant memory, shared memory and block size affect performance.
