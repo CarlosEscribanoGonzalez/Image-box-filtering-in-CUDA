@@ -57,3 +57,6 @@ The project was used to compare optimization techniques on different image sizes
 * Run it with the input image as a command line argument
 * To use a single filter instead of Canny, switch the corresponding `#define` in the source and pass the filter as an additional argument. Make sure that the variable FILTERSIZE matches the chosen filter.
 * The filtered image is saved as `output`
+
+## Disclaimer
+I developed only the code in `func.cu`. The rest of the project was provided by the professor and is included only so it can run.
